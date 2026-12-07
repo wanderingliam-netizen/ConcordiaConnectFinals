@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0e12" />
+  <title>ConcordiaConnect — Real people. Real plans. New friends.</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar" id="tourTopbar">
+      <div class="brand" data-action="home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 50 50" fill="none"><path d="M8 8h34l-5 24-12 10L13 32 8 8Z" stroke="currentColor" stroke-width="3"/><path d="M13 13h24l-4 15-8 6-8-6-4-15Z" fill="currentColor" opacity=".9"/></svg>
+        </div>
+        <div><strong>Concordia<span>Connect</span></strong><small>Real people. Real plans. New friends.</small></div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <button class="nav-btn active" data-view="home"><span class="nav-ico">⌂</span>Home</button>
+        <button class="nav-btn" data-view="board"><span class="nav-ico">◌</span>Post Board</button>
+        <button class="nav-btn" data-view="newsletter"><span class="nav-ico">▣</span>Newsletter</button>
+        <button class="nav-btn" data-view="profile"><span class="nav-ico">◉</span>Profile</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="searchBtn" title="Search">⌕</button>
+        <button class="avatar-btn" data-view="profile" id="topAvatar">LS</button>
+      </div>
+    </header>
+
+    <main id="app" class="content"></main>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button data-view="home" class="mobile-nav-btn active"><span>⌂</span><small>Home</small></button>
+      <button data-view="board" class="mobile-nav-btn"><span>◌</span><small>Board</small></button>
+      <button data-view="newsletter" class="mobile-nav-btn"><span>▣</span><small>News</small></button>
+      <button data-view="profile" class="mobile-nav-btn"><span>◉</span><small>Me</small></button>
+    </nav>
+  </div>
+
+  <!-- Startup Welcome & Completion Onboarding Modal -->
+  <div class="ob-backdrop" id="obBackdrop" role="dialog" aria-modal="true" aria-labelledby="obHeading">
+    <div class="ob-modal" id="obStepWelcome">
+      <div class="ob-hero-badge" aria-hidden="true">
+        <svg viewBox="0 0 50 50" fill="none"><path d="M8 8h34l-5 24-12 10L13 32 8 8Z" stroke="currentColor" stroke-width="3.2"/><path d="M13 13h24l-4 15-8 6-8-6-4-15Z" fill="currentColor" opacity=".92"/></svg>
+      </div>
+      <div class="ob-step-pill">Welcome · Interactive Tour</div>
+      <h2 class="ob-title" id="obHeading">Welcome to Concordia<span>Connect</span></h2>
+      <p class="ob-subtitle">Real campus plans, full Montreal guides, and student threads — all in one calm place.</p>
+      <p class="ob-intro-copy">
+        Take a quick guided tour and we’ll spotlight each section of the website live as you go—showing how to browse plans on the Post Board, explore full-sized Newsletter demos, and customize your Profile.
+      </p>
+      <div class="ob-feature-trio">
+        <div class="ob-mini-pillar">
+          <div class="ob-mini-icon">◌</div>
+          <strong>Post Board</strong>
+          <span>Filter live campus plans or post your own in seconds.</span>
+        </div>
+        <div class="ob-mini-pillar">
+          <div class="ob-mini-icon">▣</div>
+          <strong>Newsletter</strong>
+          <span>10 full-sized Montreal guides with interactive checklists.</span>
+        </div>
+        <div class="ob-mini-pillar">
+          <div class="ob-mini-icon">◉</div>
+          <strong>Your Profile</strong>
+          <span>Edit your details and keep saved reads close by.</span>
+        </div>
+      </div>
+      <div class="ob-welcome-actions">
+        <button type="button" class="btn btn-primary ob-btn-lg" id="obStartTourBtn">Start Guided Tour →</button>
+        <button type="button" class="ob-skip-btn" id="obSkipWelcomeBtn">Skip to site</button>
+      </div>
+    </div>
+
+    <div class="ob-modal" id="obStepComplete" style="display:none">
+      <div class="ob-hero-badge ob-badge-success" aria-hidden="true">✓</div>
+      <div class="ob-step-pill">All Set</div>
+      <h2 class="ob-title">You’re ready to explore<span>.</span></h2>
+      <p class="ob-subtitle">Your campus hub is ready — jump into a plan, read a guide, or post your own.</p>
+      <div class="ob-complete-summary">
+        <div class="ob-summary-title">Your 4 Core Spaces</div>
+        <div class="ob-summary-chips">
+          <span class="ob-summary-chip">⌂ Home</span>
+          <span class="ob-summary-chip">◌ Post Board</span>
+          <span class="ob-summary-chip">▣ Full-Sized Newsletter</span>
+          <span class="ob-summary-chip">◉ Profile & Saved Reads</span>
+        </div>
+        <p class="ob-summary-note">You can replay this interactive spotlight walkthrough anytime from <strong>Home</strong> or <strong>Profile</strong>.</p>
+      </div>
+      <div class="ob-welcome-actions">
+        <button type="button" class="btn btn-primary ob-btn-lg" id="obFinishCompleteBtn">Enter ConcordiaConnect →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Blurry Spotlight Walkthrough Layer -->
+  <div class="ob-tour-layer" id="obTourLayer" aria-live="polite">
+    <div class="ob-blur-pane" id="obBlurTop"></div>
+    <div class="ob-blur-pane" id="obBlurBottom"></div>
+    <div class="ob-blur-pane" id="obBlurLeft"></div>
+    <div class="ob-blur-pane" id="obBlurRight"></div>
+    <div class="ob-spotlight" id="obSpotlight"></div>
+
+    <div class="ob-tooltip" id="obTooltip" role="dialog" aria-modal="true" aria-labelledby="obTooltipTitle">
+      <div class="ob-tooltip-top">
+        <span class="ob-progress-label" id="obTooltipProgress">Step 1 of 7</span>
+        <span class="ob-section-tag" id="obTooltipSectionTag">Home</span>
+      </div>
+      <div class="ob-tooltip-bar">
+        <span id="obTooltipBarFill" style="width:14%"></span>
+      </div>
+      <h3 id="obTooltipTitle">Section Title</h3>
+      <p id="obTooltipDesc">Section explanation.</p>
+      <div class="ob-tooltip-actions">
+        <button type="button" class="ob-skip-inline" id="obTourSkipBtn">Skip</button>
+        <div class="ob-tooltip-nav">
+          <button type="button" class="btn btn-ghost btn-sm" id="obTourPrevBtn">Previous</button>
+          <button type="button" class="btn btn-primary btn-sm" id="obTourNextBtn">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
